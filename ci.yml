@@ -1,0 +1,27 @@
+name: TDS GA7 Release Gate
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "TDS identity: 24f2008801@ds.study.iitm.ac.in"
+        run: echo "TDS identity: 24f2008801@ds.study.iitm.ac.in"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt httpx
+
+      - name: Run release-gate self-test
+        run: python3 test_gate.py
